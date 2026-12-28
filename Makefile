@@ -1,9 +1,13 @@
 .PHONY: run ingest test
 
-run: ingest
+run:
+	python -m pipeline.run
 
 ingest:
-	python pipeline/ingest.py
+	python -m pipeline.ingest
+
+build:
+	python -m pipeline.build_tables
 
 test:
 	pytest -q
